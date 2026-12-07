@@ -1,0 +1,74 @@
+name: Bump Network Optimizer
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel (ignored if version is specified)
+        type: choice
+        default: stable
+        options:
+          - stable
+          - preview
+      version:
+        description: Explicit version tag (e.g. 2.12.0 or 2.12.0-preview19). Leave blank to pick latest in channel.
+        type: string
+        required: false
+        default: ""
+      create_pr:
+        description: Open a pull request instead of pushing directly to main
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bump version
+        id: bump
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/bump-version.py \
+            --channel "${{ inputs.channel }}" \
+            --version "${{ inputs.version }}"
+
+      - name: Push directly to main
+        if: steps.bump.outputs.changed == 'true' && !inputs.create_pr
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(network-optimizer): bump to ${{ steps.bump.outputs.version }}"
+          git push
+
+      - name: Open pull request
+        if: steps.bump.outputs.changed == 'true' && inputs.create_pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.bump.outputs.version }}"
+          BRANCH="bump/network-optimizer-${VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "${BRANCH}"
+          git add -A
+          git commit -m "chore(network-optimizer): bump to ${VERSION}"
+          git push -u origin "${BRANCH}" --force
+          gh pr create \
+            --title "Bump Network Optimizer apps to ${VERSION}" \
+            --body "Updates \`network-optimizer\` and \`network-optimizer-speedtest\` to upstream \`${VERSION}\`." \
+            --base main \
+            --head "${BRANCH}" || true

@@ -1,0 +1,16 @@
+configuration:
+  iperf3_enabled:
+    name: Enable iperf3 server
+    description: Run the built-in iperf3 server (port 5201) for LAN throughput testing.
+  openspeedtest_port:
+    name: OpenSpeedTest port
+    description: Host port of the paired Network Optimizer Speedtest app (default 3005; change if another app such as Plex uses 3005).
+  openspeedtest_host:
+    name: OpenSpeedTest host override
+    description: Optional hostname or IP for the speedtest server URL shown in the UI. Leave blank to auto-detect.
+  openspeedtest_https:
+    name: OpenSpeedTest HTTPS
+    description: Enable only if the speedtest server is exposed behind an external HTTPS reverse proxy.
+  trusted_proxies:
+    name: Extra trusted proxies
+    description: Optional comma-separated IP/CIDR list of additional reverse proxies (127.0.0.1 and HA Supervisor are trusted automatically).

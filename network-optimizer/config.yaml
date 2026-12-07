@@ -1,0 +1,31 @@
+# https://developers.home-assistant.io/docs/apps/configuration#app-configuration
+name: Network Optimizer
+version: "2.12.0"
+slug: network-optimizer
+description: Self-hosted optimization, monitoring, and security audit tool for UniFi Networks, exposed via Home Assistant Ingress.
+url: "https://github.com/megakid/ha-apps/tree/main/network-optimizer"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+host_network: true
+ingress: true
+ingress_port: 8044
+panel_icon: mdi:network
+panel_title: Network Optimizer
+panel_admin: true
+watchdog: "http://[HOST]:8042/api/health"
+options:
+  iperf3_enabled: true
+  openspeedtest_port: 3005
+  openspeedtest_host: ""
+  openspeedtest_https: false
+  trusted_proxies: ""
+schema:
+  iperf3_enabled: bool
+  openspeedtest_port: port
+  openspeedtest_host: str?
+  openspeedtest_https: bool
+  trusted_proxies: str?

@@ -1,0 +1,17 @@
+# https://developers.home-assistant.io/docs/apps/configuration#app-configuration
+name: Network Optimizer Speedtest
+version: "2.12.0"
+slug: network-optimizer-speedtest
+description: Companion OpenSpeedTest service for Network Optimizer.
+url: "https://github.com/megakid/ha-apps/tree/main/network-optimizer-speedtest"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ports:
+  3000/tcp: 3005
+ports_description:
+  3000/tcp: OpenSpeedTest web UI
+image: ghcr.io/ozark-connect/speedtest
