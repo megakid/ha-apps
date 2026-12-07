@@ -1,0 +1,17 @@
+# https://developers.home-assistant.io/docs/apps/configuration#app-configuration
+name: Network Optimizer InfluxDB
+version: "2.10.1"
+slug: network-optimizer-influxdb
+description: InfluxDB 2.x time-series database for Network Optimizer SNMP and telemetry monitoring, stored under Home Assistant /data.
+url: "https://github.com/megakid/ha-apps/tree/main/network-optimizer-influxdb"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ports:
+  8086/tcp: 8086
+ports_description:
+  8086/tcp: InfluxDB 2.x HTTP API and UI
+watchdog: "http://[HOST]:[PORT:8086]/health"
