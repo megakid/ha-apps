@@ -8,6 +8,8 @@ Personal Home Assistant Apps repository with manual version control.
 | --- | --- |
 | [Network Optimizer](./network-optimizer) | [Ozark-Connect Network Optimizer](https://github.com/Ozark-Connect/NetworkOptimizer) for UniFi Networks, with Home Assistant Ingress support and native `/data` backup storage. |
 | [Network Optimizer Speedtest](./network-optimizer-speedtest) | Companion OpenSpeedTest service for Network Optimizer. |
+| [Minecraft Geyser Server](./minecraft-geyser) | Paper Minecraft server supporting Java & Bedrock (Geyser/Floodgate) clients with BlueMap Ingress and scheduled backups. |
+| [Port Redirect](./port_redirect) | Permanent HTTP redirect from an old Home Assistant port to a new one with per-hit request logging. |
 
 ## Installation
 
