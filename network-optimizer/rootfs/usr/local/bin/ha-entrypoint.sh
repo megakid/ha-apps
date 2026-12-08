@@ -14,8 +14,18 @@ opt() {
 }
 
 # Prepare persistent directories under Home Assistant's backed-up /data volume
-mkdir -p /data/app-data /data/ssh-keys /data/logs
+mkdir -p /data/app-data /data/ssh-keys /data/logs /data/agent-tls
 chown -R app:app /data/app-data /data/ssh-keys /data/logs
+
+# Persistent self-signed TLS cert for the On-Site/On-Gateway Agent HTTPS/gRPC endpoint (:8443)
+if [ ! -f /data/agent-tls/cert.pem ] || [ ! -f /data/agent-tls/key.pem ]; then
+    openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 3650 \
+        -subj "/CN=network-optimizer" \
+        -keyout /data/agent-tls/key.pem \
+        -out /data/agent-tls/cert.pem 2>/dev/null
+    chmod 600 /data/agent-tls/key.pem
+    echo "Generated persistent self-signed TLS certificate for agent endpoint (:8443)"
+fi
 
 # Translate Home Assistant add-on options into Network Optimizer environment variables
 export Iperf3Server__Enabled="$(opt iperf3_enabled true)"
